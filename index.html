@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeoulPaperStudioKR — Korean Workbooks, Travel Planner &amp; 30-Sec Stories</title>
+<meta name="description" content="Warm, printable Korean workbooks, Korea Travel OS 2027 (Notion template), a 2027 Korea trip planner, and 30-second stories. Free samples to start. No ads — just useful tools.">
+<meta name="theme-color" content="#FAF6EA">
+<meta name="color-scheme" content="light">
+
+<!-- Open Graph / social preview. After deploying, replace og:url and og:image with absolute https URLs (see README.md). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="SeoulPaperStudioKR — Korean, one page at a time.">
+<meta property="og:description" content="Free Korean samples, printable workbooks, Korea Travel OS 2027 and 30-second stories. No ads, just useful tools.">
+<meta property="og:image" content="https://muzili8074-dot.github.io/seoulpaperstudiokr/assets/img/og-image.png">
+<meta property="og:url" content="https://muzili8074-dot.github.io/seoulpaperstudiokr/">
+<link rel="canonical" href="https://muzili8074-dot.github.io/seoulpaperstudiokr/">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon uses the local mascot avatar (no external requests). -->
+<link rel="icon" type="image/webp" href="assets/img/mascot-avatar.webp">
+<link rel="apple-touch-icon" href="assets/img/mascot-avatar.webp">
+
+<!--
+  SeoulPaperStudioKR — Link Hub (v1, single static file)
+  • Zero JavaScript, zero ads, zero pop-ups, zero external requests.
+  • Fonts + images are local files under assets/ (see README.md).
+  • FUTURE SLOT (v2): /guides/ blog or free tools section — add it BELOW the
+    "Watch &amp; follow" section. Keep this hub ad-free; AdSense is reviewed
+    separately for /guides/ only (see README.md → "AdSense separation").
+  • FUTURE SLOT (v2): email newsletter / free download form — add as a new
+    section between "Workbooks &amp; planner" and "Watch &amp; follow".
+-->
+
+<style>
+/* ---------- Self-hosted fonts (SIL Open Font License) ---------- */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('assets/fonts/fraunces-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('assets/fonts/nunito-sans-latin.woff2') format('woff2');
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --paper: #FAF6EA;
+  --paper-deep: #F3EAD6;
+  --card: #FFFDF7;
+  --ink: #1E2A44;
+  --ink-soft: #3A4660;
+  --muted: #5B6478;
+  --coral: #D2644F;
+  --coral-dark: #B5482F;
+  --coral-soft: #FBE9E1;
+  --coral-line: #EFC3B6;
+  --line: #E8DDC7;
+  --radius: 20px;
+  --shadow-sm: 0 1px 2px rgba(30, 42, 68, .05), 0 2px 8px rgba(30, 42, 68, .05);
+  --shadow-md: 0 12px 30px -14px rgba(30, 42, 68, .30);
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* faint dot-grid paper texture (CSS only) */
+  background-image: radial-gradient(rgba(30, 42, 68, .05) 1px, transparent 1.15px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; letter-spacing: -.015em; margin: 0; }
+p { margin: 0; }
+
+.wrap { width: min(100% - 40px, 1040px); margin-inline: auto; }
+@media (min-width: 720px) { .wrap { width: min(100% - 64px, 1040px); } }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 10px;
+  font-weight: 700; transition: top .15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- Header ---------- */
+.site-header { padding: 18px 0 6px; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; min-height: 44px; }
+.brand img {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+  background: var(--paper); border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-sm);
+}
+.brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.16rem; letter-spacing: -.01em; white-space: nowrap; }
+.header-note {
+  display: none; align-items: center; gap: 8px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.header-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+@media (min-width: 720px) { .header-note { display: inline-flex; } }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: 22px 0 4px; }
+.avatar-wrap { position: relative; width: 112px; margin: 0 auto 20px; }
+.avatar-wrap::before {
+  content: ''; position: absolute; inset: -11px; border-radius: 50%;
+  border: 1.5px dashed var(--coral-line);
+}
+.avatar-wrap .tape {
+  position: absolute; z-index: 2; top: -10px; left: 50%;
+  width: 58px; height: 17px; transform: translateX(-50%) rotate(-5deg);
+  background: rgba(210, 100, 79, .58);
+  border-left: 1px dashed rgba(255, 253, 247, .75);
+  border-right: 1px dashed rgba(255, 253, 247, .75);
+}
+.avatar {
+  position: relative; z-index: 1;
+  width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+  background: var(--paper); border: 4px solid var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 28px -16px rgba(30, 42, 68, .45);
+}
+@media (min-width: 720px) {
+  .hero { padding-top: 28px; }
+  .avatar-wrap, .avatar { width: 120px; }
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--coral-dark); margin-bottom: 14px;
+}
+.eyebrow::before, .eyebrow::after { content: ''; width: 20px; height: 2px; border-radius: 2px; background: var(--coral); opacity: .8; }
+
+h1 { font-size: clamp(2.2rem, 9vw, 3.5rem); text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 500; color: var(--coral-dark); }
+.hero-lead {
+  max-width: 620px; margin: 16px auto 0;
+  font-size: clamp(1rem, 2.5vw, 1.12rem); line-height: 1.6; color: var(--muted);
+  text-wrap: balance;
+}
+.hero-lead strong { color: var(--ink-soft); font-weight: 700; }
+
+/* ---------- Sections ---------- */
+.section { padding-top: 40px; }
+.section-head { text-align: center; margin-bottom: 22px; }
+h2 { font-size: clamp(1.6rem, 4.6vw, 2.15rem); text-wrap: balance; }
+.section-sub { max-width: 640px; margin: 8px auto 0; color: var(--muted); font-size: .96rem; text-wrap: balance; }
+
+/* ---------- Start free cards ---------- */
+.free-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .free-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+
+.free-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px; background: var(--card);
+  border: 1.5px solid var(--coral-line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.free-card:hover, .free-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--coral); }
+.free-card .cover {
+  flex: 0 0 auto; width: 88px; height: 88px; border-radius: 14px; object-fit: cover;
+  border: 1px solid var(--line); background: var(--paper);
+}
+@media (min-width: 760px) { .free-card .cover { width: 124px; height: 124px; } }
+.free-body { min-width: 0; flex: 1; }
+.tag-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.tag {
+  font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: var(--coral); color: #fff;
+}
+.tag.ghost { background: var(--coral-soft); color: var(--coral-dark); }
+.free-card h3 { font-size: 1.06rem; line-height: 1.2; text-wrap: balance; }
+.free-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 800; font-size: .9rem; color: var(--coral-dark); }
+.free-cta svg { transition: transform .18s ease; }
+.free-card:hover .free-cta svg { transform: translateX(3px); }
+
+/* ---------- Shared small text ---------- */
+.card-meta { margin-top: 4px; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+
+/* ---------- Featured (best value) ---------- */
+.feature-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .feature-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+
+.feature-card {
+  display: grid; grid-template-columns: 104px 1fr; gap: 14px; align-items: stretch;
+  padding: 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 24px; box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.feature-body .tag { font-size: .6rem; padding: 2px 7px; letter-spacing: .08em; }
+@media (min-width: 760px) { .feature-card { grid-template-columns: 188px 1fr; gap: 20px; padding: 20px; } }
+.feature-card:hover, .feature-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--coral-line); }
+.feature-card .cover {
+  align-self: start; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--paper);
+}
+.feature-body { min-width: 0; display: flex; flex-direction: column; }
+.feature-body h3 { font-size: clamp(1.06rem, 2.6vw, 1.32rem); line-height: 1.16; text-wrap: balance; }
+.price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 2px; }
+.price { font-family: var(--serif); font-weight: 600; font-size: 1.62rem; line-height: 1; color: var(--ink); }
+.price-was { font-size: .76rem; color: var(--muted); margin-bottom: 12px; }
+.price-was s { text-decoration-color: var(--coral); }
+.save-pill { font-size: .66rem; font-weight: 800; letter-spacing: .04em; color: var(--coral-dark); background: var(--coral-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: auto; width: 100%; min-height: 48px; padding: 12px 14px;
+  border-radius: 14px; background: var(--ink); color: var(--card);
+  font-weight: 800; font-size: .9rem; letter-spacing: .01em; text-align: center;
+  transition: background .18s ease;
+}
+.btn svg { flex: 0 0 auto; }
+.feature-card:hover .btn, .feature-card:focus-visible .btn { background: var(--coral-dark); }
+.btn-note { display: block; margin-top: 6px; font-size: .72rem; color: var(--muted); text-align: center; }
+
+/* ---------- Individual items ---------- */
+.item-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .item-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+.item {
+  display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px;
+  min-height: 78px; padding: 10px 14px 10px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.item:hover, .item:focus-visible { transform: translateY(-1px); border-color: var(--coral); box-shadow: var(--shadow-sm); }
+.item .cover { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); background: var(--paper); }
+.item-body { min-width: 0; }
+.item h3 { font-size: .98rem; line-height: 1.18; }
+.item .card-meta { font-size: .76rem; }
+.item-price { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; white-space: nowrap; color: var(--ink); }
+.item-price::after { content: ''; display: inline-block; }
+
+.shop-links { display: flex; flex-direction: column; justify-content: center; gap: 10px; margin-top: 16px; }
+@media (min-width: 620px) { .shop-links { flex-direction: row; } }
+.shop-btn {
+  flex: 1 1 200px; max-width: 260px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 18px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+  font-weight: 800; font-size: .88rem; white-space: nowrap; transition: background .18s ease, color .18s ease;
+}
+@media (max-width: 619px) { .shop-btn { flex: 0 0 auto; width: 100%; max-width: none; } }
+.shop-btn:hover, .shop-btn:focus-visible { background: var(--ink); color: var(--card); }
+
+/* ---------- Watch & follow ---------- */
+.watch-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .watch-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.watch-card {
+  display: flex; align-items: flex-start; gap: 14px; padding: 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.watch-card:hover, .watch-card:focus-visible { transform: translateY(-2px); border-color: var(--coral-line); box-shadow: var(--shadow-sm); }
+.watch-icon { flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; }
+.watch-icon.yt { background: var(--coral-soft); color: var(--coral-dark); }
+.watch-icon.tt { background: #E7ECF4; color: var(--ink); }
+.watch-icon svg { width: 24px; height: 24px; }
+.watch-body { min-width: 0; flex: 1; }
+.watch-body h3 { font-size: 1.06rem; line-height: 1.2; }
+.watch-handle { margin-top: 2px; font-size: .8rem; font-weight: 700; color: var(--coral-dark); }
+.watch-desc { margin-top: 5px; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.watch-go { flex: 0 0 auto; margin-top: 2px; color: var(--muted); transition: transform .18s ease, color .18s ease; }
+.watch-card:hover .watch-go { color: var(--coral-dark); transform: translate(2px, -2px); }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 64px; padding: 30px 0 42px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; }
+.site-footer img {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px;
+  border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); background: var(--paper);
+}
+.site-footer .copy { font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- Motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#start-free">Skip to free downloads</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="SeoulPaperStudioKR — back to top">
+      <img src="assets/img/mascot-avatar.webp" width="44" height="44" alt="Rosy-cheeked magpie mascot of SeoulPaperStudioKR">
+      <span class="brand-name">SeoulPaperStudioKR</span>
+    </a>
+    <span class="header-note">No ads, just useful tools</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="avatar-wrap">
+      <span class="tape" aria-hidden="true"></span>
+      <img class="avatar" src="assets/img/mascot-avatar.webp" width="128" height="128" alt="The SeoulPaperStudioKR mascot: a chubby baby Korean magpie with rosy cheeks, smiling">
+    </div>
+    <p class="eyebrow">Korean · Travel · 30-Sec Stories</p>
+    <h1 id="hero-title">Korean, <em>one page</em> at a time.</h1>
+    <p class="hero-lead">Warm, printable Korean workbooks, a calm 2027 travel planner, and 30-second stories — <strong>made in Seoul</strong> for everyday learners.</p>
+  </section>
+
+  <!-- ============ 1. START FREE ============ -->
+  <section class="section wrap" id="start-free" aria-labelledby="free-title">
+    <div class="section-head">
+      <p class="eyebrow">Start free</p>
+      <h2 id="free-title">Two free samples, $0+</h2>
+      <p class="section-sub">No catch — just real pages from our workbooks so you can try them before you buy.</p>
+    </div>
+
+    <div class="free-grid">
+      <a class="free-card" href="https://muzili8.gumroad.com/l/free-hangul-starter-sample" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/free-hangul.webp" width="124" height="124" alt="Cover of the Free 7-Day Hangul Writing Challenge PDF" loading="eager">
+        <div class="free-body">
+          <div class="tag-row"><span class="tag">Free · $0+</span><span class="tag ghost">PDF</span></div>
+          <h3>7-Day Hangul Writing Challenge</h3>
+          <p class="card-meta">9-page PDF · one page a day for seven days</p>
+          <span class="free-cta">Download free
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <span class="sr-only">(opens Gumroad in a new tab)</span>
+      </a>
+
+      <a class="free-card" href="https://muzili8.gumroad.com/l/free-korean-travel-phrases-sample" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/free-travel-sample.webp" width="124" height="124" alt="Cover of the free 3-page Korean Travel Phrases sample PDF" loading="eager">
+        <div class="free-body">
+          <div class="tag-row"><span class="tag">Free · $0+</span><span class="tag ghost">PDF</span></div>
+          <h3>Free 3-Page Travel Korean Sample</h3>
+          <p class="card-meta">3 printable pages · one real lesson from the 40-page workbook</p>
+          <span class="free-cta">Download free
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <span class="sr-only">(opens Gumroad in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 2. BEST VALUE / FEATURED ============ -->
+  <section class="section wrap" id="best-value" aria-labelledby="featured-title">
+    <div class="section-head">
+      <p class="eyebrow">Best value</p>
+      <h2 id="featured-title">Start with the favourites</h2>
+      <p class="section-sub">The complete set of workbooks, or the whole trip in one tidy Notion workspace.</p>
+    </div>
+
+    <div class="feature-grid">
+      <a class="feature-card" href="https://muzili8.gumroad.com/l/complete-korean-workbook-bundle" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/bundle.webp" width="376" height="376" alt="Complete Korean Workbook Bundle cover showing four illustrated workbooks and 171 pages" loading="lazy">
+        <div class="feature-body">
+          <div class="tag-row"><span class="tag">Best value</span><span class="tag ghost">4 workbooks</span></div>
+          <h3>Complete Korean Workbook Bundle</h3>
+          <p class="card-meta">4 books · 171 pages · A4 + US Letter · print at home</p>
+          <div class="price-row">
+            <span class="price">$19.99</span>
+            <span class="save-pill">Save 28%</span>
+          </div>
+          <p class="price-was"><s>$27.96</s> if bought separately</p>
+          <span class="btn">Get the bundle
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="btn-note">Hangul · Vocabulary 300 · Travel Phrases · Everyday &amp; K-Drama</span>
+        </div>
+        <span class="sr-only">(opens Gumroad in a new tab)</span>
+      </a>
+
+      <a class="feature-card" href="https://muzili8.gumroad.com/l/korea-travel-os-2027" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/travel-os.webp" width="376" height="376" alt="Korea Travel OS 2027 Notion template dashboard preview" loading="lazy">
+        <div class="feature-body">
+          <div class="tag-row"><span class="tag ghost">Featured</span><span class="tag ghost">Notion template</span></div>
+          <h3>Korea Travel OS 2027</h3>
+          <p class="card-meta">One calm Notion workspace for a 6–10 day first trip · 37 places</p>
+          <div class="price-row">
+            <span class="price">$14.99</span>
+          </div>
+          <p class="price-was">1-page access card · duplicate to your own Notion</p>
+          <span class="btn">Get the template
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="btn-note">Itinerary · places &amp; cafés · budget · packing · countdown</span>
+        </div>
+        <span class="sr-only">(opens Gumroad in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 3. INDIVIDUAL WORKBOOKS & PLANNER ============ -->
+  <section class="section wrap" id="workbooks" aria-labelledby="workbooks-title">
+    <div class="section-head">
+      <p class="eyebrow">Pick your own</p>
+      <h2 id="workbooks-title">Workbooks &amp; planner</h2>
+      <p class="section-sub">Individual titles, one low price each. Every workbook is printable at home.</p>
+    </div>
+
+    <div class="item-grid">
+      <a class="item" href="https://muzili8.gumroad.com/l/hangul-starter-workbook" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/hangul-v2.webp" width="58" height="58" alt="" loading="lazy">
+        <div class="item-body">
+          <h3>Hangul Starter Workbook&nbsp;v2</h3>
+          <p class="card-meta">34 illustrated pages · from your first letter</p>
+        </div>
+        <span class="item-price">$6.99</span>
+      </a>
+
+      <a class="item" href="https://muzili8.gumroad.com/l/korean-travel-writing-workbook" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/travel-phrases.webp" width="58" height="58" alt="" loading="lazy">
+        <div class="item-body">
+          <h3>Korean Travel Phrases Writing Workbook</h3>
+          <p class="card-meta">40 pages · 9 situations · 72 phrases</p>
+        </div>
+        <span class="item-price">$5.99</span>
+      </a>
+
+      <a class="item" href="https://muzili8.gumroad.com/l/everyday-kdrama-korean-workbook" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/kdrama.webp" width="58" height="58" alt="" loading="lazy">
+        <div class="item-body">
+          <h3>Everyday Korean &amp; K&#8209;Drama Expressions</h3>
+          <p class="card-meta">44 pages · 8 themes · 64 expressions</p>
+        </div>
+        <span class="item-price">$6.99</span>
+      </a>
+
+      <a class="item" href="https://muzili8.gumroad.com/l/essential-korean-vocab-300-workbook" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/vocab300.webp" width="58" height="58" alt="" loading="lazy">
+        <div class="item-body">
+          <h3>Essential Korean Vocabulary&nbsp;300</h3>
+          <p class="card-meta">53 pages · 10 themes · 300 words</p>
+        </div>
+        <span class="item-price">$7.99</span>
+      </a>
+
+      <a class="item" href="https://muzili8.gumroad.com/l/korea-trip-planner-2027" target="_blank" rel="noopener noreferrer">
+        <img class="cover" src="assets/img/trip-planner.webp" width="58" height="58" alt="" loading="lazy">
+        <div class="item-body">
+          <h3>Korea Trip Planner 2027</h3>
+          <p class="card-meta">24 printable pages · 2027 holidays · budget sheet</p>
+        </div>
+        <span class="item-price">$11.50</span>
+      </a>
+    </div>
+
+    <div class="shop-links">
+      <a class="shop-btn" href="https://muzili8.gumroad.com" target="_blank" rel="noopener noreferrer">
+        Browse the Gumroad shop
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="shop-btn" href="https://seoulpaperstudiokr.etsy.com" target="_blank" rel="noopener noreferrer">
+        Visit the Etsy shop
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 4. WATCH & FOLLOW ============ -->
+  <section class="section wrap" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <p class="eyebrow">Free to watch</p>
+      <h2 id="watch-title">Watch &amp; follow</h2>
+      <p class="section-sub">Three short channels: Korean culture stories, 30&#8209;second money maths, and big “what if” questions.</p>
+    </div>
+
+    <div class="watch-grid">
+      <a class="watch-card" href="https://www.youtube.com/@rosymagpiekorea" target="_blank" rel="noopener noreferrer">
+        <span class="watch-icon yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8Z" fill="currentColor"/><path d="M10 15V9l5 3-5 3Z" fill="#FFFDF7"/></svg>
+        </span>
+        <div class="watch-body">
+          <h3>Rosy Magpie Korea</h3>
+          <p class="watch-handle">YouTube · @rosymagpiekorea</p>
+          <p class="watch-desc">Korean culture and history, told as short point&#8209;of&#8209;view stories with English + Korean subtitles.</p>
+        </div>
+        <span class="watch-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="watch-card" href="https://www.tiktok.com/@rosymagpiekorea" target="_blank" rel="noopener noreferrer">
+        <span class="watch-icon tt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16.6 2.5c.4 2.3 1.9 3.8 4.2 4.1v3c-1.6.1-3-.4-4.3-1.3v6.4a6.4 6.4 0 1 1-6.4-6.4c.4 0 .7 0 1.1.1v3.2a3.2 3.2 0 1 0 2.2 3v-9l-.1-3.1h3.3Z" fill="currentColor"/></svg>
+        </span>
+        <div class="watch-body">
+          <h3>Rosy Magpie Korea</h3>
+          <p class="watch-handle">TikTok · @rosymagpiekorea</p>
+          <p class="watch-desc">The same Seoul stories in one&#8209;minute bites — food, history, and daily life in Korea.</p>
+        </div>
+        <span class="watch-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="watch-card" href="https://www.youtube.com/@moneyin30secmath" target="_blank" rel="noopener noreferrer">
+        <span class="watch-icon yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8Z" fill="currentColor"/><path d="M10 15V9l5 3-5 3Z" fill="#FFFDF7"/></svg>
+        </span>
+        <div class="watch-body">
+          <h3>Money in 30 Sec</h3>
+          <p class="watch-handle">YouTube · @moneyin30secmath</p>
+          <p class="watch-desc">Personal-finance maths in half a minute — compound interest, the Rule of 72, and money traps.</p>
+        </div>
+        <span class="watch-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="watch-card" href="https://www.youtube.com/@WhatIfIn30Sec" target="_blank" rel="noopener noreferrer">
+        <span class="watch-icon yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8Z" fill="currentColor"/><path d="M10 15V9l5 3-5 3Z" fill="#FFFDF7"/></svg>
+        </span>
+        <div class="watch-body">
+          <h3>What If in 30 Sec</h3>
+          <p class="watch-handle">YouTube · @WhatIfIn30Sec</p>
+          <p class="watch-desc">Easy animated “what if” science and mystery thought experiments, explained in 30&#8209;seconds.</p>
+        </div>
+        <span class="watch-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!--
+    FUTURE SLOT (v2): /guides/ — free Korean learning guides & mini tools.
+    Keep this link hub ad-free (no AdSense code here); see README.md for the
+    separate /guides/ AdSense plan and how to add UTM click tracking.
+  -->
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="assets/img/mascot-avatar.webp" width="40" height="40" alt="" loading="lazy">
+    <p class="copy">© 2026 SeoulPaperStudioKR · No ads, just useful tools.</p>
+  </div>
+</footer>
+
+</body>
+</html>
